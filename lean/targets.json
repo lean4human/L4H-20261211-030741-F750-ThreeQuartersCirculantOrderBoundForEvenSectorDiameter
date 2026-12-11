@@ -24,6 +24,30 @@
           "value": "该上界约束给定偶数扇区直径下每个合规的双步循环有向图的阶数。若猜想中的构造也确实达到上界，两项断言便共同确定最大阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree two forces at least three vertices and thus positive diameter. The first even diameter is two. The exactness witness at the predecessor separates it from the graphs of diameter one.",
+        "correspondence": {
+          "conclusion": "The order is at most the proposed polynomial in the diameter. Multiplication by the common positive denominator gives the natural-number inequality in the frozen target.",
+          "correspondence": "Use the cyclic residue type for the vertex group and reduce to the origin by translation. An existential bounded length is equivalent to the minimum length being within the radius, and the two radius conditions identify the exact diameter.",
+          "definitions": "The cyclic group with the two generating steps is the vertex set and graph data. Sector distance is the least total multiplicity among the three allowed signed representations of the displacement.",
+          "hypotheses": "The order is positive, the diameter is positive and even, and the two nonzero distinct step residues jointly generate the group. Coverage at the given radius and a missing residue at its predecessor impose the exact diameter.",
+          "reviewer": "site-review-7WLBtkyOcM7lGC3sFE63BjQrCD4lmvk99n3vUu5uQdU",
+          "scope": "The formal target covers the final universal upper-bound clause of Conjecture 2.3. The same conjecture separately posits attainment by explicit generators for the two even cases. Conjecture 2.4 concerns a different specified lattice and family.",
+          "source_statement": "The final sentence of Conjecture 2.3 on page 9 of arXiv version one asserts optimality among all three-quarters circulant digraphs of each even diameter. The displayed formula immediately above supplies the proposed order."
+        },
+        "dependencies": "The source definitions are on pages 3 through 5. The fixed target imports Mathlib for natural arithmetic and the cyclic residue type. The formal assertion has no imported prior result for optimality.",
+        "domains": "The order, diameter and two path multiplicities are natural numbers. Steps and displacements are residues of the positive order, with standard representatives used in the gcd.",
+        "evidence": {
+          "audit_sha256": "31c8bbd6fc9d38f9d64beabfd3653711514be3d7586406009cebf4513c0cbdae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21d69cc1d753aebdf8f63b2c32ba0e1708932b330091ad43ce563102f7b75efa"
+        },
+        "nonvacuity": "The order-ten instance with steps one and four from Proposition 2.1 has sector diameter two. The order-eleven example with steps one and seven in Table 3 uses the conjectured extremal value at diameter two.",
+        "preparer": "site-publication-612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
+        "reviewer": "site-review-7WLBtkyOcM7lGC3sFE63BjQrCD4lmvk99n3vUu5uQdU",
+        "source_sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0",
+        "target_digest": "0cb772fb193c2a1e195227fe5af035dea959563cf8bf7a0f4793ed7e274eef6f"
+      },
       "source": {
         "authors": [
           "C. Dalfó",
@@ -36,7 +60,7 @@
         "revision": "612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
         "sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0cb772fb193c2a1e195227fe5af035dea959563cf8bf7a0f4793ed7e274eef6f"
     }
   }

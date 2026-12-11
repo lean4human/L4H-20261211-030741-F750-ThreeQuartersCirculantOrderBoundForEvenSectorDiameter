@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove the optimality assertion in Conjecture 2.3. For every positive even integer $k$, every three-quarters circulant digraph $TQ(N,a,b)$ of sector diameter exactly $k$ has order\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\nThe bound quantifies over all admissible step pairs $a,b$ and all positive orders $N$.",
+      "id": "positive-even-diameter-and-order",
+      "lean_fragment": "  ∀ k N : ℕ, 0 < k → k % 2 = 0 → 0 < N →\n    ∀ a b : ZMod N, a ≠ 0 → b ≠ 0 → a ≠ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set is $\\mathbb{Z}/N\\mathbb{Z}$. The arcs form a set of ordered pairs, with arcs from each $x$ to $x+a$ and $x+b$. The steps are distinct nonzero residues, and their integer representatives satisfy $\\gcd(N,a,b)=1$.",
+      "id": "cyclic-vertex-set-and-degree-two-steps",
+      "lean_fragment": "  ∀ k N : ℕ, 0 < k → k % 2 = 0 → 0 < N →\n    ∀ a b : ZMod N, a ≠ 0 → b ≠ 0 → a ≠ b →\n      Nat.gcd (Nat.gcd N a.val) b.val = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set is $\\mathbb{Z}/N\\mathbb{Z}$. The arcs form a set of ordered pairs, with arcs from each $x$ to $x+a$ and $x+b$. The steps are distinct nonzero residues, and their integer representatives satisfy $\\gcd(N,a,b)=1$.",
+      "id": "generation-and-connectivity",
+      "lean_fragment": "      Nat.gcd (Nat.gcd N a.val) b.val = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in\\mathbb{Z}/N\\mathbb{Z}$, the sector distance $d(x,y)$ is the least $m+n$ over nonnegative integers $m,n$ satisfying at least one of the congruences\n$$\ny-x\\equiv ma+nb,\\qquad y-x\\equiv -ma+nb,\\qquad\ny-x\\equiv ma-nb\\pmod N.\n$$\nAll three congruences are taken modulo $N$. The sector diameter is $\\max_{z\\in\\mathbb{Z}/N\\mathbb{Z}}d(0,z)$. It is exactly $k$ when every residue can be reached from zero with at most $k$ steps and some residue cannot be reached with at most $k-1$ steps.",
+      "id": "three-sector-reach",
+      "lean_fragment": "      let reachable : ℕ → ZMod N → Prop := fun r z =>\n        ∃ m n : ℕ, m + n ≤ r ∧\n          (z = (m : ZMod N) * a + (n : ZMod N) * b ∨\n           z = -((m : ZMod N) * a) + (n : ZMod N) * b ∨\n           z = (m : ZMod N) * a - (n : ZMod N) * b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All three congruences are taken modulo $N$. The sector diameter is $\\max_{z\\in\\mathbb{Z}/N\\mathbb{Z}}d(0,z)$. It is exactly $k$ when every residue can be reached from zero with at most $k$ steps and some residue cannot be reached with at most $k-1$ steps.",
+      "id": "exact-sector-diameter",
+      "lean_fragment": "      (∀ z : ZMod N, reachable k z) →\n      (∃ z : ZMod N, ¬ reachable (k - 1) z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the optimality assertion in Conjecture 2.3. For every positive even integer $k$, every three-quarters circulant digraph $TQ(N,a,b)$ of sector diameter exactly $k$ has order\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\nThe bound quantifies over all admissible step pairs $a,b$ and all positive orders $N$.",
+      "id": "universal-order-upper-bound",
+      "lean_fragment": "      (∀ z : ZMod N, reachable k z) →\n      (∃ z : ZMod N, ¬ reachable (k - 1) z) →\n      8 * N ≤ 9 * k ^ 2 + 22 * k + 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses exact sector diameter through a covering radius and a residue missed at the preceding radius. It states the universal upper bound with the common positive denominator cleared.",
+      "credit": "C. Dalfó, M. A. Fiol and M. A. Reyes stated the universal optimality assertion in the final sentence of Conjecture 2.3. Their appendix gives finite computational evidence for the proposed order.",
+      "motivation": "For a fixed positive even sector diameter, the order bound would constrain the size of every admissible two-step circulant. Together with the conjectured attainment, it would determine the maximum order.",
+      "statement": "Prove or disprove the optimality assertion in Conjecture 2.3. For every positive even integer $k$, every three-quarters circulant digraph $TQ(N,a,b)$ of sector diameter exactly $k$ has order\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\nThe bound quantifies over all admissible step pairs $a,b$ and all positive orders $N$.",
+      "title": "The Dalfó–Fiol–Reyes order bound for even sector diameter"
+    },
+    "zh": {
+      "contribution": "形式化用给定半径内的全体覆盖与前一半径内的漏点表达精确扇区直径，并将通分后的阶数上界写成对所有合规步长和阶数成立的整数不等式。",
+      "credit": "C. Dalfó、M. A. Fiol 和 M. A. Reyes 在猜想 2.3 的末句提出全称最优性断言。三位作者在附录报告了支持候选阶数的有限计算。",
+      "motivation": "给定正偶数扇区直径后，该断言限制每个合规双步循环有向图的顶点数。若猜想中指定的构造也能达到上界，两项断言便共同确定最大阶数。",
+      "statement": "证明或否证猜想 2.3 的最优性断言。对每个正偶数 $k$，每个扇区直径恰为 $k$ 的四分之三循环有向图 $TQ(N,a,b)$ 的阶数满足\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\n上界中的全称量词涵盖所有合规的步长对 $a,b$ 和所有正阶数 $N$。",
+      "title": "Dalfó、Fiol 和 Reyes 的偶数扇区直径阶数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030741-F750-ThreeQuartersCirculantOrderBoundForEvenSectorDiameter",
+  "review_scope": {
+    "boundary_cases": "Degree two forces at least three vertices and thus positive diameter. The first even diameter is two. The exactness witness at the predecessor separates it from the graphs of diameter one.",
+    "correspondence": {
+      "conclusion": "The order is at most the proposed polynomial in the diameter. Multiplication by the common positive denominator gives the natural-number inequality in the frozen target.",
+      "correspondence": "Use the cyclic residue type for the vertex group and reduce to the origin by translation. An existential bounded length is equivalent to the minimum length being within the radius, and the two radius conditions identify the exact diameter.",
+      "definitions": "The cyclic group with the two generating steps is the vertex set and graph data. Sector distance is the least total multiplicity among the three allowed signed representations of the displacement.",
+      "hypotheses": "The order is positive, the diameter is positive and even, and the two nonzero distinct step residues jointly generate the group. Coverage at the given radius and a missing residue at its predecessor impose the exact diameter.",
+      "reviewer": "site-review-7WLBtkyOcM7lGC3sFE63BjQrCD4lmvk99n3vUu5uQdU",
+      "scope": "The formal target covers the final universal upper-bound clause of Conjecture 2.3. The same conjecture separately posits attainment by explicit generators for the two even cases. Conjecture 2.4 concerns a different specified lattice and family.",
+      "source_statement": "The final sentence of Conjecture 2.3 on page 9 of arXiv version one asserts optimality among all three-quarters circulant digraphs of each even diameter. The displayed formula immediately above supplies the proposed order."
+    },
+    "dependencies": "The source definitions are on pages 3 through 5. The fixed target imports Mathlib for natural arithmetic and the cyclic residue type. The formal assertion has no imported prior result for optimality.",
+    "domains": "The order, diameter and two path multiplicities are natural numbers. Steps and displacements are residues of the positive order, with standard representatives used in the gcd.",
+    "nonvacuity": "The order-ten instance with steps one and four from Proposition 2.1 has sector diameter two. The order-eleven example with steps one and seven in Table 3 uses the conjectured extremal value at diameter two.",
+    "preparer": "site-publication-612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
+    "reviewer": "site-review-7WLBtkyOcM7lGC3sFE63BjQrCD4lmvk99n3vUu5uQdU",
+    "source_sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0",
+    "target_digest": "0cb772fb193c2a1e195227fe5af035dea959563cf8bf7a0f4793ed7e274eef6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Dalfó",
+      "M. A. Fiol",
+      "M. A. Reyes"
+    ],
+    "locator": "arXiv:2609.33718v1. Section 2, p. 9 (printed and PDF page), final sentence of Conjecture 2.3. See pp. 3–5 for the definition of a three-quarters circulant digraph and its sector diameter.",
+    "path": "README.md",
+    "prior_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes proposed the order bound in the final sentence of Conjecture 2.3. Their preceding paragraph and Appendix A report computational evidence and give candidate extremal constructions.",
+    "revision": "612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
+    "sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0"
+  },
+  "source_digest": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0",
+  "sources": {
+    "README.md": {
+      "sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k N : ℕ, 0 < k → k % 2 = 0 → 0 < N →\n    ∀ a b : ZMod N, a ≠ 0 → b ≠ 0 → a ≠ b →\n      Nat.gcd (Nat.gcd N a.val) b.val = 1 →\n      let reachable : ℕ → ZMod N → Prop := fun r z =>\n        ∃ m n : ℕ, m + n ≤ r ∧\n          (z = (m : ZMod N) * a + (n : ZMod N) * b ∨\n           z = -((m : ZMod N) * a) + (n : ZMod N) * b ∨\n           z = (m : ZMod N) * a - (n : ZMod N) * b)\n      (∀ z : ZMod N, reachable k z) →\n      (∃ z : ZMod N, ¬ reachable (k - 1) z) →\n      8 * N ≤ 9 * k ^ 2 + 22 * k + 8\n",
+    "state": "preparing",
+    "target_digest": "0cb772fb193c2a1e195227fe5af035dea959563cf8bf7a0f4793ed7e274eef6f"
+  },
+  "target_id": "proposition"
+}
