@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two is the least admitted diameter. Diameter zero cannot occur because an admissible nonzero step yields a vertex distinct from zero.",
+      "clause": "positive-even-diameter-and-order",
+      "conclusion": "The order bound applies to each admissible exact-diameter instance because all graph parameters occur before the implications.",
+      "definitions": "The paper uses the number of vertices as the order and the largest sector distance from zero as the diameter. Both are natural numbers in the target.",
+      "dependencies": "Section 2 on pages 3 through 5 gives the graph conventions and fixes the sector diameter. The final sentence on page 9 supplies universality.",
+      "hypotheses": "The diameter is positive and even, and the vertex set is nonempty. The two step conditions and connectivity follow in the next binders.",
+      "nonvacuity": "The paper gives the graph of order ten with steps one and four and exact sector diameter two in Figure 1 and the proof of Proposition 2.1.",
+      "quantifiers": "The source ranges over every realizable even sector diameter and every digraph of that diameter. Lean universally binds the diameter, order and both residues.",
+      "scope_and_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes quantify over all three-quarters circulants of the indicated diameters in their original Conjecture 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order of one or two supplies fewer than two distinct nonzero residues. Reversing the names of the two steps exchanges the mixed-sign sectors.",
+      "clause": "cyclic-vertex-set-and-degree-two-steps",
+      "conclusion": "The residue pair determines a loop-free circulant of outdegree two, which is the underlying digraph on which the sector distances are computed.",
+      "definitions": "The finite type of residues models the cyclic vertex set. Translating the two steps by the source vertex gives the two arc endpoints.",
+      "dependencies": "Section 2 defines arcs as a set and the graph as the Cayley digraph of the cyclic group. The target uses the corresponding Mathlib residue type.",
+      "hypotheses": "Each step is nonzero and the two steps are distinct as residues. Page 4 requires nonzero representatives and its degree-two convention forces distinctness.",
+      "nonvacuity": "The order-eleven graph with steps one and seven in Table 3 has distinct nonzero step residues and meets the source degree convention.",
+      "quantifiers": "For each positive order the target universally chooses two residue classes. Admissibility is imposed on the chosen pair before reachability is considered.",
+      "scope_and_credit": "The admissibility criteria come from the authors' arc and degree conventions on pages 3 and 4. The named graph is implicit in the two residues and their translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A common divisor greater than one confines all signed combinations to a proper subgroup. The strictly positive order permits standard representatives.",
+      "clause": "generation-and-connectivity",
+      "conclusion": "The gcd hypothesis enforces the paper's strong connectivity and ensures that the sector distance has a finite value on every residue.",
+      "definitions": "The canonical values of the two residues are integer representatives. The nested natural gcd equals the gcd of the order and both steps.",
+      "dependencies": "Property P2 on page 4 states the strong-connectivity criterion. In the finite cyclic group, nonnegative combinations also reach each group element.",
+      "hypotheses": "The three-way gcd equals one, as in property P2. Changing either integer representative by a multiple of the order preserves this condition.",
+      "nonvacuity": "The order-ten example in Proposition 2.1 has first step one, so its order and two step representatives have gcd one.",
+      "quantifiers": "The generation condition applies separately to each order and step pair in the universally quantified implication.",
+      "scope_and_credit": "The gcd convention belongs to the original authors' definition of the circulants studied in Conjecture 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero reaches zero because both multiplicities can vanish. Axis points may occur in more than one sector, with existence unaffected.",
+      "clause": "three-sector-reach",
+      "conclusion": "The predicate expresses that the least admissible path length is at most the radius. A witness for any one of the three sectors suffices.",
+      "definitions": "The displacement is the destination minus the starting vertex. The Lean disjunction represents positive-positive, negative-positive and positive-negative use of the two steps.",
+      "dependencies": "The equations on page 4 define the three concurrent choices of sector. The translation formula on page 5 reduces the starting point to zero.",
+      "hypotheses": "Both multiplicities are nonnegative and their sum is bounded by the proposed radius. All three identities are interpreted in the same residue ring.",
+      "nonvacuity": "For any admissible graph each step can be reached at radius one by using that step once. The paper's order-ten example illustrates the same rule.",
+      "quantifiers": "For each radius and displacement, reachability requires some pair of natural multiplicities. The pair may depend on the radius and displacement.",
+      "scope_and_credit": "The three-sector convention is taken from the original Dalfó, Fiol and Reyes definition. Both-negative use is excluded by the listed choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first even diameter, two, the lower-radius witness excludes diameter one. Orders with no admissible steps satisfy no instance of this premise.",
+      "clause": "exact-sector-diameter",
+      "conclusion": "Coverage gives the upper inequality for the diameter. The missing point gives the reverse inequality by integrality of the distance.",
+      "definitions": "Translation invariance reduces the maximum of all pairwise sector distances to the maximum of the distances from zero over the finite cyclic group.",
+      "dependencies": "Page 5 defines the diameter as a maximum from zero. Page 7 identifies tiles of the specified diameter by the presence of a point at the top radius.",
+      "hypotheses": "Positivity of the diameter makes its predecessor the ordinary preceding integer. The upper-radius ball covers the full group and the smaller ball has a missing residue.",
+      "nonvacuity": "Table 3 starts with the order-eleven graph of exact sector diameter two. Proposition 2.1 independently supplies an order-ten example at the same diameter.",
+      "quantifiers": "Every residue must be reachable within the claimed diameter and at least one residue must be outside the ball of the preceding radius.",
+      "scope_and_credit": "Equality of the diameter preserves the meaning of the original authors' phrase such diameters in the final sentence of Conjecture 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted diameter is two, where the reconstructed bound is eleven. The paper presents the separate attaining cases for both even congruence classes modulo four.",
+      "clause": "universal-order-upper-bound",
+      "conclusion": "Putting the three summands over the common denominator eight and multiplying by that positive denominator gives the Lean inequality in the same direction.",
+      "definitions": "The paper's candidate order is nine eighths of the squared diameter plus twenty-two eighths of the diameter plus one.",
+      "dependencies": "The displayed equation and final sentence of Conjecture 2.3 on page 9 supply the asserted bound. Equation one and Appendix A provide broader bounds and finite evidence.",
+      "hypotheses": "The previous Lean implications supply admissible steps, connectivity and exact diameter. The denominator eight is a fixed positive constant.",
+      "nonvacuity": "The authors report a matching instance of order eleven at diameter two in Table 3 and give further finite examples of both even congruence classes.",
+      "quantifiers": "The inequality is required for every admissible order and pair at every positive even sector diameter, including pairs outside the displayed constructions.",
+      "scope_and_credit": "The final sentence is the authors' independent universal optimality assertion. Their preceding specified attaining families give the other half of the extremal equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21d69cc1d753aebdf8f63b2c32ba0e1708932b330091ad43ce563102f7b75efa",
+  "repository": "lean4human/L4H-20261211-030741-F750-ThreeQuartersCirculantOrderBoundForEvenSectorDiameter",
+  "reviewer_operation": "site-review-7WLBtkyOcM7lGC3sFE63BjQrCD4lmvk99n3vUu5uQdU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition corresponds to the final sentence of Conjecture 2.3 in the original Dalfó, Fiol and Reyes preprint. The clauses cover the complete upper-bound assertion, including its positive even diameter and positive order, the degree-two circulant and connectivity, all three allowed congruences, the two radius conditions for exact diameter, and the inequality with the positive denominator cleared. The displayed candidate order supplies the value in the final sentence. The preceding existential assertion about specified attaining steps remains a separate question.",
+  "source_digest": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0",
+  "target_id": "proposition"
+}
