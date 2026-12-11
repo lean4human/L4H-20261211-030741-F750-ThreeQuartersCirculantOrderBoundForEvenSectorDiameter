@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030741-F750-ThreeQuartersCirculantOrderBoundForEvenSectorDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the optimality assertion in Conjecture 2.3. For every positive even integer $k$, every three-quarters circulant digraph $TQ(N,a,b)$ of sector diameter exactly $k$ has order\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\nThe bound quantifies over all admissible step pairs $a,b$ and all positive orders $N$.",
+          "title": "The Dalfó–Fiol–Reyes order bound for even sector diameter",
+          "value": "This upper bound would limit the order of every admissible two-step circulant digraph of a given even sector diameter. Together with the separately conjectured attaining family, it would determine the maximum order."
+        },
+        "zh": {
+          "statement": "证明或否证猜想 2.3 的最优性断言。对每个正偶数 $k$，每个扇区直径恰为 $k$ 的四分之三循环有向图 $TQ(N,a,b)$ 的阶数满足\n$$\nN\\le \\frac{9k^2+22k+8}{8}.\n$$\n上界中的全称量词涵盖所有合规的步长对 $a,b$ 和所有正阶数 $N$。",
+          "title": "Dalfó、Fiol 和 Reyes 的偶数扇区直径阶数上界",
+          "value": "该上界约束给定偶数扇区直径下每个合规的双步循环有向图的阶数。若猜想中的构造也确实达到上界，两项断言便共同确定最大阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Dalfó",
+          "M. A. Fiol",
+          "M. A. Reyes"
+        ],
+        "locator": "arXiv:2609.33718v1. Section 2, p. 9 (printed and PDF page), final sentence of Conjecture 2.3. See pp. 3–5 for the definition of a three-quarters circulant digraph and its sector diameter.",
+        "path": "README.md",
+        "prior_credit": "C. Dalfó, M. A. Fiol and M. A. Reyes proposed the order bound in the final sentence of Conjecture 2.3. Their preceding paragraph and Appendix A report computational evidence and give candidate extremal constructions.",
+        "revision": "612a5c0fe86d238ec5c5fb58f38a70f0c1bc27b1",
+        "sha256": "0e426ab7daef5335250ac9fd6d06aef45e68b74903aabade3d6b19591371fce0"
+      },
+      "state": "preparing",
+      "target_digest": "0cb772fb193c2a1e195227fe5af035dea959563cf8bf7a0f4793ed7e274eef6f"
+    }
+  }
 }
